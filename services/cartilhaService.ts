@@ -1,4 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { collection, getDocs } from 'firebase/firestore';
+import { db, isFirebaseConfigured } from './firebase';
 import { CartilhaChapter, CartilhaMetadata } from '../types/cartilha';
 
 const CARTILHA_OFFLINE_KEY = '@cajutech:cartilha_offline_status';
@@ -175,8 +177,20 @@ export const cartilhaService = {
   },
 
   async getChapters(): Promise<CartilhaChapter[]> {
-    // Delay suave (< 300ms) para renderização com skeleton suave
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    if (isFirebaseConfigured) {
+      try {
+        const snap = await getDocs(collection(db, 'cartilha_chapters'));
+        if (!snap.empty) {
+          const remoteChapters = snap.docs.map((d) => ({ id: d.id, ...d.data() } as CartilhaChapter));
+          if (remoteChapters.length > 0) {
+            // Ordena pelo número do capítulo
+            return remoteChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
+          }
+        }
+      } catch {
+        // Fallback offline seguro para a roça
+      }
+    }
     return LOCAL_CHAPTERS;
   },
 

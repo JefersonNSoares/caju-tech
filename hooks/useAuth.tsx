@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useEffect, useState, useMemo } from 'react';
 import { UserProfile, UserRole } from '../types/user';
-import { authStorageService } from '../services/authStorage';
+import { authStorageService, EmailAuthCredentials } from '../services/authStorage';
 
 export interface AuthContextType {
   user: UserProfile | null;
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (role: UserRole, displayName?: string) => Promise<void>;
+  loginWithEmail: (email: string, password: string) => Promise<void>;
+  signUpWithEmail: (email: string, password: string, role?: UserRole, displayName?: string) => Promise<void>;
   logout: () => Promise<void>;
   switchRole: (newRole: UserRole, newDisplayName?: string) => Promise<void>;
 }
@@ -47,6 +49,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(saved);
   };
 
+  const loginWithEmail = async (email: string, password: string) => {
+    const saved = await authStorageService.signInWithEmail({ email, password });
+    setUser(saved);
+  };
+
+  const signUpWithEmail = async (email: string, password: string, role: UserRole = 'farmer', displayName?: string) => {
+    const saved = await authStorageService.signUpWithEmail({ email, password, role, displayName });
+    setUser(saved);
+  };
+
   const logout = async () => {
     await authStorageService.clearProfile();
     setUser(null);
@@ -64,6 +76,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isLoading,
       isAuthenticated: Boolean(user),
       login,
+      loginWithEmail,
+      signUpWithEmail,
       logout,
       switchRole,
     }),

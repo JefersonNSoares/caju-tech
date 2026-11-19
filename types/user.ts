@@ -5,6 +5,8 @@ export interface UserProfile {
   role: UserRole;
   displayName: string;
   preferredCity: string;
+  email?: string;
+  isAnonymous?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -19,4 +21,5 @@ export interface CreateProfileDTO {
   role: UserRole;
   displayName?: string;
   preferredCity?: string;
+  email?: string;
 }

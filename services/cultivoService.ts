@@ -1,3 +1,5 @@
+import { collection, getDocs } from 'firebase/firestore';
+import { db, isFirebaseConfigured } from './firebase';
 import { CultivoStage, CultivoStageId } from '../types/cultivo';
 
 const CULTIVO_STAGES_DATA: Record<CultivoStageId, CultivoStage> = {
@@ -149,12 +151,33 @@ const CULTIVO_STAGES_DATA: Record<CultivoStageId, CultivoStage> = {
   },
 };
 
+let stagesCache: Record<CultivoStageId, CultivoStage> = { ...CULTIVO_STAGES_DATA };
+
+if (isFirebaseConfigured) {
+  getDocs(collection(db, 'cultivo_stages'))
+    .then((snap) => {
+      if (!snap.empty) {
+        snap.docs.forEach((d) => {
+          const stage = d.data() as CultivoStage;
+          if (stage.id && stagesCache[stage.id as CultivoStageId]) {
+            stagesCache[stage.id as CultivoStageId] = {
+              ...stagesCache[stage.id as CultivoStageId],
+              ...stage,
+              infographics: stagesCache[stage.id as CultivoStageId].infographics,
+            };
+          }
+        });
+      }
+    })
+    .catch(() => {});
+}
+
 export const cultivoService = {
   getStageById(id: CultivoStageId): CultivoStage | undefined {
-    return CULTIVO_STAGES_DATA[id];
+    return stagesCache[id] || CULTIVO_STAGES_DATA[id];
   },
 
   getAllStages(): CultivoStage[] {
-    return Object.values(CULTIVO_STAGES_DATA);
+    return Object.values(stagesCache);
   },
 };

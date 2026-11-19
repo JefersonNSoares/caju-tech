@@ -1,3 +1,5 @@
+import { collection, getDocs } from 'firebase/firestore';
+import { db, isFirebaseConfigured } from './firebase';
 import { MediaResource, MediaType } from '../types/media';
 
 const LOCAL_MEDIA_ITEMS: MediaResource[] = [
@@ -183,10 +185,21 @@ export const mediaService = {
     categoryFilter: string = 'todos',
     searchQuery: string = ''
   ): Promise<MediaResource[]> {
-    // Carregamento local suave (< 250ms)
-    await new Promise((resolve) => setTimeout(resolve, 200));
-
     let items = [...LOCAL_MEDIA_ITEMS];
+
+    if (isFirebaseConfigured) {
+      try {
+        const snap = await getDocs(collection(db, 'media_resources'));
+        if (!snap.empty) {
+          const remoteItems = snap.docs.map((d) => ({ id: d.id, ...d.data() } as MediaResource));
+          if (remoteItems.length > 0) {
+            items = remoteItems;
+          }
+        }
+      } catch {
+        // Fallback offline seguro para a roça
+      }
+    }
 
     if (typeFilter !== 'todos') {
       items = items.filter((item) => item.type === typeFilter);

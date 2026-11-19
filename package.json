@@ -7,7 +7,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "node scripts/seed-firestore.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~4.0.1",
@@ -22,6 +23,7 @@
     "expo-linking": "~7.0.5",
     "expo-router": "~4.0.17",
     "expo-status-bar": "~2.0.1",
+    "firebase": "^13.4.0",
     "metro-runtime": "^0.87.1",
     "nativewind": "^4.1.23",
     "query-string": "^7.1.3",

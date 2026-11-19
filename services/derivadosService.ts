@@ -1,3 +1,5 @@
+import { collection, getDocs } from 'firebase/firestore';
+import { db, isFirebaseConfigured } from './firebase';
 import { DerivadoDetail } from '../types/derivados';
 
 export const DERIVADOS_DATA: DerivadoDetail[] = [
@@ -301,20 +303,42 @@ export const DERIVADOS_DATA: DerivadoDetail[] = [
 ];
 
 export class DerivadosService {
+  private cache: DerivadoDetail[] = [...DERIVADOS_DATA];
+
+  constructor() {
+    this.initSync();
+  }
+
+  private async initSync() {
+    if (isFirebaseConfigured) {
+      try {
+        const snap = await getDocs(collection(db, 'derivados'));
+        if (!snap.empty) {
+          const remote = snap.docs.map((d) => ({ id: d.id, ...d.data() } as DerivadoDetail));
+          if (remote.length > 0) {
+            this.cache = remote;
+          }
+        }
+      } catch {
+        // Fallback local seguro
+      }
+    }
+  }
+
   /**
    * Retorna os detalhes de um derivado a partir do seu identificador.
    */
   getDerivadoById(id: string): DerivadoDetail | undefined {
     if (!id) return undefined;
     const cleanId = id.trim().toLowerCase();
-    return DERIVADOS_DATA.find((item) => item.id === cleanId);
+    return this.cache.find((item) => item.id === cleanId) || DERIVADOS_DATA.find((item) => item.id === cleanId);
   }
 
   /**
    * Retorna a lista completa de derivados disponíveis no catálogo.
    */
   getAllDerivados(): DerivadoDetail[] {
-    return DERIVADOS_DATA;
+    return this.cache;
   }
 }
 

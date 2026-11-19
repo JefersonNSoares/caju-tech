@@ -1,4 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { collection, getDocs, doc, setDoc } from 'firebase/firestore';
+import { db, auth, isFirebaseConfigured } from './firebase';
 import {
   QuizQuestion,
   QuizCategory,
@@ -238,17 +240,32 @@ const LOCAL_QUESTIONS: QuizQuestion[] = [
 
 export const quizService = {
   /**
-   * Retorna perguntas filtradas por categoria e embaralhadas
+   * Retorna perguntas filtradas por categoria e embaralhadas.
+   * Consulta o Firestore com fallback transparente para perguntas locais offline.
    */
   async getQuestions(category: QuizCategory = 'todas', count: number = 5): Promise<QuizQuestion[]> {
-    // Delay suave (< 300ms) para simular carregamento local seguro e permitir skeleton
-    await new Promise((resolve) => setTimeout(resolve, 220));
-
     let pool = [...LOCAL_QUESTIONS];
+
+    if (isFirebaseConfigured) {
+      try {
+        const querySnapshot = await getDocs(collection(db, 'quiz_questions'));
+        if (!querySnapshot.empty) {
+          const remoteQuestions = querySnapshot.docs.map(
+            (d) => ({ id: d.id, ...d.data() } as QuizQuestion)
+          );
+          if (remoteQuestions.length > 0) {
+            pool = remoteQuestions;
+          }
+        }
+      } catch {
+        // Fallback offline seguro para a roça
+      }
+    }
+
     if (category !== 'todas') {
-      pool = pool.filter((q) => q.category === category);
-      if (pool.length === 0) {
-        pool = [...LOCAL_QUESTIONS];
+      const filtered = pool.filter((q) => q.category === category);
+      if (filtered.length > 0) {
+        pool = filtered;
       }
     }
 
@@ -327,6 +344,18 @@ export const quizService = {
         QUIZ_HISTORY_KEY,
         JSON.stringify(history.slice(0, 20))
       );
+
+      // Sincroniza estatísticas com o perfil do usuário no Firestore
+      if (isFirebaseConfigured && auth.currentUser) {
+        setDoc(
+          doc(db, 'users', auth.currentUser.uid),
+          {
+            quizStats: updatedStats,
+            lastQuizAt: record.date,
+          },
+          { merge: true }
+        ).catch(() => {});
+      }
     } catch (e) {
       console.warn('Falha ao persistir quiz no AsyncStorage:', e);
     }
