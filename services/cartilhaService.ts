@@ -181,7 +181,19 @@ export const cartilhaService = {
       try {
         const snap = await getDocs(collection(db, 'cartilha_chapters'));
         if (!snap.empty) {
-          const remoteChapters = snap.docs.map((d) => ({ id: d.id, ...d.data() } as CartilhaChapter));
+          const remoteChapters = snap.docs.map((d) => {
+            const data = d.data();
+            const localFallback = LOCAL_CHAPTERS.find((c) => c.id === d.id);
+            return {
+              ...localFallback,
+              id: d.id,
+              ...data,
+              subsections:
+                data.subsections && Array.isArray(data.subsections) && data.subsections.length > 0
+                  ? data.subsections
+                  : localFallback?.subsections || [],
+            } as CartilhaChapter;
+          });
           if (remoteChapters.length > 0) {
             // Ordena pelo número do capítulo
             return remoteChapters.sort((a, b) => (a.number || 0) - (b.number || 0));
@@ -195,8 +207,8 @@ export const cartilhaService = {
   },
 
   async getChapterById(id: string): Promise<CartilhaChapter | null> {
-    await new Promise((resolve) => setTimeout(resolve, 150));
-    const ch = LOCAL_CHAPTERS.find((c) => c.id === id);
+    const chapters = await this.getChapters();
+    const ch = chapters.find((c) => c.id === id);
     return ch || null;
   },
 

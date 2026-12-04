@@ -278,7 +278,7 @@ export default function CartilhaScreen() {
 
               {/* Subseções Técnicas e Alertas de Campo */}
               <View style={styles.subsectionsList}>
-                {activeChapter.subsections.map((sub, sIdx) => (
+                {(activeChapter.subsections || []).map((sub, sIdx) => (
                   <View key={sIdx} style={styles.subsectionItem}>
                     <Text
                       style={[
