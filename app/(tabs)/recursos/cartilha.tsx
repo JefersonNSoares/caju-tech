@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Platform, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { THEME } from '../../../constants/theme';
@@ -12,6 +12,8 @@ import { CartilhaChapter, CartilhaMetadata } from '../../../types/cartilha';
 
 export default function CartilhaScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const isNarrowScreen = width < 480;
   const [loading, setLoading] = useState(true);
   const [metadata, setMetadata] = useState<CartilhaMetadata | null>(null);
   const [chapters, setChapters] = useState<CartilhaChapter[]>([]);
@@ -336,25 +338,20 @@ export default function CartilhaScreen() {
               </View>
 
               {/* Navegação Entre Capítulos (hitbox >= 48dp) */}
-              <View style={styles.chapterNavigationRow}>
-                {activeChapterIndex > 0 ? (
-                  <Button
-                    label="Capítulo Anterior"
-                    onPress={() => setActiveChapterIndex((prev) => prev - 1)}
-                    variant="outline"
-                    size="md"
-                    icon={<Feather name="chevron-left" size={18} color={THEME.colors.primary} />}
-                  />
-                ) : (
-                  <View style={{ flex: 1 }} />
-                )}
-
+              <View
+                style={[
+                  styles.chapterNavigationRow,
+                  isNarrowScreen && styles.chapterNavigationRowStacked,
+                ]}
+              >
                 {activeChapterIndex < chapters.length - 1 ? (
                   <Button
                     label="Próximo Capítulo"
                     onPress={() => setActiveChapterIndex((prev) => prev + 1)}
                     variant="primary"
                     size="md"
+                    fullWidth={isNarrowScreen}
+                    style={!isNarrowScreen ? styles.navButtonHalf : undefined}
                     icon={<Feather name="chevron-right" size={18} color="#FFFFFF" />}
                   />
                 ) : (
@@ -363,7 +360,23 @@ export default function CartilhaScreen() {
                     onPress={() => setActiveChapterIndex(0)}
                     variant="secondary"
                     size="md"
+                    fullWidth={isNarrowScreen}
+                    style={!isNarrowScreen ? styles.navButtonHalf : undefined}
                   />
+                )}
+
+                {activeChapterIndex > 0 ? (
+                  <Button
+                    label="Capítulo Anterior"
+                    onPress={() => setActiveChapterIndex((prev) => prev - 1)}
+                    variant="outline"
+                    size="md"
+                    fullWidth={isNarrowScreen}
+                    style={!isNarrowScreen ? styles.navButtonHalf : undefined}
+                    icon={<Feather name="chevron-left" size={18} color={THEME.colors.primary} />}
+                  />
+                ) : (
+                  !isNarrowScreen && <View style={{ flex: 1 }} />
                 )}
               </View>
             </Card>
@@ -566,8 +579,10 @@ const styles = StyleSheet.create({
   },
   chapterHeader: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     marginBottom: 10,
   },
   chapterNumberBadge: {
@@ -665,9 +680,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   chapterNavigationRow: {
-    flexDirection: 'row',
+    flexDirection: 'row-reverse',
     justifyContent: 'space-between',
-    gap: 12,
+    gap: 10,
     marginTop: 8,
+  },
+  chapterNavigationRowStacked: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+  },
+  navButtonHalf: {
+    flex: 1,
   },
 });

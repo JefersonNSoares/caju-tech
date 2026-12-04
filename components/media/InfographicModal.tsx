@@ -26,13 +26,14 @@ export const InfographicModal: React.FC<InfographicModalProps> = ({
   infographic,
   onClose,
 }) => {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [zoomLevel, setZoomLevel] = useState<number>(1);
 
   if (!infographic) return null;
 
   const isDesktop = Platform.OS === 'web' && width >= 768;
-  const modalWidth = isDesktop ? 700 : Math.min(width - 32, 560);
+  const modalWidth = isDesktop ? 700 : Math.min(width - 24, 560);
+  const modalMaxHeight = Math.round(height * 0.9);
 
   const handleZoomIn = () => {
     setZoomLevel((prev) => Math.min(prev + 0.2, 1.6));
@@ -61,7 +62,7 @@ export const InfographicModal: React.FC<InfographicModalProps> = ({
     >
       <Pressable style={styles.backdrop} onPress={handleClose}>
         <Pressable
-          style={[styles.modalContainer, { width: modalWidth }]}
+          style={[styles.modalContainer, { width: modalWidth, maxHeight: modalMaxHeight }]}
           onPress={(e) => e.stopPropagation()}
         >
           {/* Header com título e botão de fechar */}
@@ -131,7 +132,9 @@ export const InfographicModal: React.FC<InfographicModalProps> = ({
             style={styles.scrollArea}
             contentContainerStyle={[
               styles.scrollContent,
-              { transform: [{ scale: zoomLevel }] },
+              Platform.OS === 'web'
+                ? ({ transform: [{ scale: zoomLevel }], transformOrigin: 'top center' } as any)
+                : { transform: [{ scale: zoomLevel }] },
             ]}
             showsVerticalScrollIndicator
           >

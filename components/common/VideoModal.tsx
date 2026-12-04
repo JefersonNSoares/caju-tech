@@ -32,7 +32,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({
   duration,
   onClose,
 }) => {
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const [playing, setPlaying] = useState(false);
 
   const onStateChange = useCallback((state: string) => {
@@ -49,7 +49,8 @@ export const VideoModal: React.FC<VideoModalProps> = ({
   if (!videoId) return null;
 
   const isDesktop = Platform.OS === 'web' && width >= 768;
-  const modalWidth = isDesktop ? 680 : Math.min(width - 32, 540);
+  const modalWidth = isDesktop ? 680 : Math.min(width - 24, 540);
+  const modalMaxHeight = Math.round(height * 0.9);
   // Aspect ratio 16:9 para o player
   const playerHeight = Math.round((modalWidth * 9) / 16);
 
@@ -67,7 +68,7 @@ export const VideoModal: React.FC<VideoModalProps> = ({
         <Pressable
           style={[
             styles.modalContainer,
-            { width: modalWidth },
+            { width: modalWidth, maxHeight: modalMaxHeight },
           ]}
           onPress={(e) => e.stopPropagation()}
         >

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { THEME } from '../../constants/theme';
@@ -18,7 +18,9 @@ const ROLE_LABELS: Record<string, string> = {
 
 export default function HomeScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
   const { user, logout } = useAuth();
+  const isVeryNarrow = width < 350;
 
   const handleSwitchProfile = () => {
     router.push('/(auth)/login');
@@ -70,7 +72,7 @@ export default function HomeScreen() {
       <View style={styles.grid}>
         <AccessiblePressable
           onPress={() => router.push('/cultivo')}
-          style={styles.moduleCard}
+          style={[styles.moduleCard, isVeryNarrow && styles.moduleCardFull]}
           accessibilityLabel="Acessar módulo de Cultivo"
         >
           <View style={[styles.iconCircle, { backgroundColor: '#E8F5E9' }]}>
@@ -82,7 +84,7 @@ export default function HomeScreen() {
 
         <AccessiblePressable
           onPress={() => router.push('/derivados')}
-          style={styles.moduleCard}
+          style={[styles.moduleCard, isVeryNarrow && styles.moduleCardFull]}
           accessibilityLabel="Acessar módulo de Derivados"
         >
           <View style={[styles.iconCircle, { backgroundColor: '#FFF8E1' }]}>
@@ -94,7 +96,7 @@ export default function HomeScreen() {
 
         <AccessiblePressable
           onPress={() => router.push('/sustentabilidade')}
-          style={styles.moduleCard}
+          style={[styles.moduleCard, isVeryNarrow && styles.moduleCardFull]}
           accessibilityLabel="Acessar módulo de Sustentabilidade"
         >
           <View style={[styles.iconCircle, { backgroundColor: '#E0F2F1' }]}>
@@ -106,7 +108,7 @@ export default function HomeScreen() {
 
         <AccessiblePressable
           onPress={() => router.push('/recursos')}
-          style={styles.moduleCard}
+          style={[styles.moduleCard, isVeryNarrow && styles.moduleCardFull]}
           accessibilityLabel="Acessar módulo de Recursos"
         >
           <View style={[styles.iconCircle, { backgroundColor: '#F3E5F5' }]}>
@@ -125,12 +127,14 @@ export default function HomeScreen() {
               label="Alterar Perfil"
               variant="outline"
               onPress={handleSwitchProfile}
+              style={styles.sessionActionButton}
               icon={<Feather name="refresh-cw" size={18} color={THEME.colors.primary} />}
             />
             <Button
               label="Sair / Redefinir"
               variant="outline"
               onPress={handleLogout}
+              style={styles.sessionActionButton}
               icon={<Feather name="log-out" size={18} color={THEME.colors.error} />}
             />
           </View>
@@ -139,6 +143,7 @@ export default function HomeScreen() {
             label="Alterar Perfil"
             variant="outline"
             onPress={handleSwitchProfile}
+            fullWidth
             icon={<Feather name="user" size={18} color={THEME.colors.primary} />}
           />
         )}
@@ -154,6 +159,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: THEME.dimensions.spacing.md,
+    paddingBottom: THEME.dimensions.spacing.xl,
     maxWidth: 800,
     alignSelf: 'center',
     width: '100%',
@@ -241,14 +247,19 @@ const styles = StyleSheet.create({
     marginBottom: THEME.dimensions.spacing.lg,
   },
   moduleCard: {
-    flex: 1,
-    minWidth: 150,
+    width: '48%',
+    flexGrow: 1,
+    minWidth: 140,
     backgroundColor: THEME.colors.surface,
     borderRadius: THEME.dimensions.radius.lg,
     padding: THEME.dimensions.spacing.md,
     borderWidth: 1,
     borderColor: 'rgba(0,0,0,0.06)',
     alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  },
+  moduleCardFull: {
+    width: '100%',
   },
   iconCircle: {
     width: 48,
@@ -277,5 +288,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     flexWrap: 'wrap',
+  },
+  sessionActionButton: {
+    flex: 1,
+    minWidth: 140,
   },
 });

@@ -4,6 +4,7 @@ import {
   Text,
   StyleSheet,
   ScrollView,
+  useWindowDimensions,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -17,6 +18,8 @@ import { TipoResiduo } from '../../../types/sustentabilidade';
 
 export default function SimuladorResiduosScreen() {
   const router = useRouter();
+  const { width } = useWindowDimensions();
+  const isCompact = width < 380;
 
   // Estados principais da simulação
   const [tipoResiduo, setTipoResiduo] = useState<TipoResiduo>('casca');
@@ -166,7 +169,7 @@ export default function SimuladorResiduosScreen() {
         </View>
 
         <View style={styles.moneyContainer}>
-          <Text style={styles.moneyValue}>{valorFormatado}</Text>
+          <Text style={[styles.moneyValue, isCompact && styles.moneyValueCompact]}>{valorFormatado}</Text>
           <Text style={styles.moneySuffix}>extras</Text>
         </View>
 
@@ -285,16 +288,18 @@ const styles = StyleSheet.create({
   },
   tabsRow: {
     flexDirection: 'row',
-    gap: 12,
+    flexWrap: 'wrap',
+    gap: 10,
   },
   tabButton: {
     flex: 1,
+    minWidth: 135,
     minHeight: 52,
     borderRadius: THEME.dimensions.radius.lg,
     backgroundColor: '#FFFFFF',
     borderWidth: 2,
     borderColor: '#D7E2D1',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
     paddingVertical: 10,
     alignItems: 'center',
     justifyContent: 'center',
@@ -311,23 +316,27 @@ const styles = StyleSheet.create({
   tabContent: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: 8,
+    maxWidth: '100%',
   },
   tabIconCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 30,
+    height: 30,
+    borderRadius: 15,
     backgroundColor: '#F0F4EC',
     alignItems: 'center',
     justifyContent: 'center',
+    flexShrink: 0,
   },
   tabIconCircleActive: {
     backgroundColor: THEME.colors.primary,
   },
   tabButtonText: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: THEME.colors.textSecondary,
+    flexShrink: 1,
   },
   tabButtonTextActive: {
     color: THEME.colors.primaryDark,
@@ -374,6 +383,7 @@ const styles = StyleSheet.create({
   },
   moneyContainer: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'baseline',
     gap: 8,
     marginVertical: 4,
@@ -382,6 +392,9 @@ const styles = StyleSheet.create({
     fontSize: 34,
     fontWeight: '900',
     color: THEME.colors.primaryDark,
+  },
+  moneyValueCompact: {
+    fontSize: 28,
   },
   moneySuffix: {
     fontSize: 18,
@@ -401,11 +414,13 @@ const styles = StyleSheet.create({
   },
   metricsGrid: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'space-between',
-    gap: 8,
+    gap: 10,
   },
   metricItem: {
     flex: 1,
+    minWidth: 95,
   },
   metricLabel: {
     fontSize: 11,

@@ -49,9 +49,8 @@ export const CultivoStageDetailView: React.FC<CultivoStageDetailViewProps> = ({
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
-      className="flex-1 bg-[#F9FBF7]"
     >
-      <View className="w-full max-w-2xl mx-auto flex flex-col">
+      <View style={styles.innerContainer}>
         {/* 1. Header com botão de voltar acessível (Hitbox >= 48dp) */}
         <View style={styles.headerBar}>
           <AccessiblePressable
@@ -208,11 +207,19 @@ const styles = StyleSheet.create({
   content: {
     padding: THEME.dimensions.spacing.md,
     paddingBottom: THEME.dimensions.spacing.xxl,
+    maxWidth: 800,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  innerContainer: {
+    width: '100%',
   },
   headerBar: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     marginBottom: THEME.dimensions.spacing.md,
   },
   backButton: {
@@ -330,18 +337,22 @@ const styles = StyleSheet.create({
   },
   videosSectionHeader: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
   },
   videosTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    flexShrink: 1,
   },
   videosSectionTitle: {
     fontSize: 18,
     fontWeight: '800',
     color: THEME.colors.primaryDark,
+    flexShrink: 1,
   },
   videosCountBadge: {
     backgroundColor: '#E8F5E9',

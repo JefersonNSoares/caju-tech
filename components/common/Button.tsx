@@ -163,14 +163,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    maxWidth: '100%',
   },
   iconContainer: {
     marginRight: 8,
+    flexShrink: 0,
   },
   baseText: {
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
+    flexShrink: 1,
   },
   primaryText: {
     color: '#FFFFFF',

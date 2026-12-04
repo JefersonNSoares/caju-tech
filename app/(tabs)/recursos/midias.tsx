@@ -343,8 +343,10 @@ const styles = StyleSheet.create({
   infographicPressable: {
     width: '100%',
     minHeight: 48,
+    alignItems: 'stretch',
   },
   infographicCard: {
+    width: '100%',
     backgroundColor: '#FFFFFF',
     borderRadius: THEME.dimensions.radius.lg,
     padding: THEME.dimensions.spacing.md,
@@ -353,8 +355,10 @@ const styles = StyleSheet.create({
   },
   infographicHeaderRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 6,
     marginBottom: 8,
   },
   infographicBadge: {
@@ -390,8 +394,10 @@ const styles = StyleSheet.create({
   },
   infographicFooterRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     paddingTop: 8,
     borderTopWidth: 1,
     borderTopColor: '#F0F0F0',

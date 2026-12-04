@@ -61,27 +61,26 @@ export default function CultivoScreen() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
-      className="flex-1 bg-[#F9FBF7]"
     >
       {/* Container responsivo com largura controlada para mobile e desktop PC */}
-      <View className="w-full max-w-2xl mx-auto flex flex-col">
+      <View style={styles.innerContainer}>
         {/* Header da Tela de Cultivo */}
-        <View style={styles.header} className="mb-6">
-          <View style={styles.moduleBadge} className="self-start">
+        <View style={styles.header}>
+          <View style={styles.moduleBadge}>
             <Feather name="feather" size={13} color={THEME.colors.primary} />
             <Text style={styles.moduleBadgeText}>MÓDULO DE CULTIVO</Text>
           </View>
-          <Text style={styles.title} className="text-2xl font-extrabold text-[#0E3A13] mt-2">
+          <Text style={styles.title}>
             Manejo Agronômico do Cajueiro
           </Text>
-          <Text style={styles.subtitle} className="text-sm text-[#4B5563] mt-1.5 leading-5">
+          <Text style={styles.subtitle}>
             Selecione uma das etapas abaixo para acessar orientações técnicas práticas e vídeos
             educativos explicativos desenvolvidos para o semiárido.
           </Text>
         </View>
 
         {/* Lista de botões alinhados verticalmente (um embaixo do outro) */}
-        <View style={styles.verticalList} className="flex flex-col gap-3.5 w-full">
+        <View style={styles.verticalList}>
           {CULTIVO_STAGES.map((stage) => (
             <AccessiblePressable
               key={stage.id}
@@ -91,14 +90,14 @@ export default function CultivoScreen() {
               accessibilityRole="button"
               accessibilityLabel={`Fase ${stage.number}: ${stage.title}. Toque para abrir detalhes e vídeos.`}
             >
-              <Card style={styles.card} className="w-full">
+              <Card style={styles.card}>
                 {/* Indicador numérico e ícone */}
                 <View style={styles.iconCircle}>
                   <Feather name={stage.icon} size={22} color={THEME.colors.primary} />
                 </View>
 
                 {/* Conteúdo textual central */}
-                <View style={styles.textContainer} className="flex-1">
+                <View style={styles.textContainer}>
                   <View style={styles.badgeRow}>
                     <Text style={styles.stageNumber}>ETAPA {stage.number}</Text>
                     <View style={styles.stageBadgePill}>
@@ -121,7 +120,7 @@ export default function CultivoScreen() {
         </View>
 
         {/* Rodapé informativo de boas práticas */}
-        <View style={styles.footerInfo} className="mt-6 flex-row items-center gap-2">
+        <View style={styles.footerInfo}>
           <Feather name="info" size={15} color={THEME.colors.textMuted} />
           <Text style={styles.footerInfoText}>
             Recomendações técnicas embasadas na cultura do cajueiro-anão precoce.
@@ -140,11 +139,18 @@ const styles = StyleSheet.create({
   content: {
     padding: THEME.dimensions.spacing.md,
     paddingBottom: THEME.dimensions.spacing.xxl,
+    maxWidth: 800,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  innerContainer: {
+    width: '100%',
   },
   header: {
-    marginBottom: THEME.dimensions.spacing.md,
+    marginBottom: THEME.dimensions.spacing.lg,
   },
   moduleBadge: {
+    alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -152,6 +158,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: THEME.dimensions.radius.sm,
+    marginBottom: 8,
   },
   moduleBadgeText: {
     fontSize: 11,
@@ -168,14 +175,18 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: THEME.colors.textSecondary,
     lineHeight: 20,
+    marginTop: 6,
   },
   verticalList: {
+    width: '100%',
     gap: 14,
   },
   pressableItem: {
     width: '100%',
+    alignItems: 'stretch',
   },
   card: {
+    width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     padding: THEME.dimensions.spacing.md,
@@ -198,6 +209,7 @@ const styles = StyleSheet.create({
   },
   badgeRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: 8,
     marginBottom: 3,
@@ -238,9 +250,14 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   },
   footerInfo: {
+    marginTop: THEME.dimensions.spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     paddingHorizontal: 4,
   },
   footerInfoText: {
+    flex: 1,
     fontSize: 12,
     color: THEME.colors.textMuted,
     lineHeight: 16,

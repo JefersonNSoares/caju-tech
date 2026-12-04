@@ -221,8 +221,10 @@ const styles = StyleSheet.create({
   pressableItem: {
     width: '100%',
     minHeight: 48,
+    alignItems: 'stretch',
   },
   card: {
+    width: '100%',
     padding: THEME.dimensions.spacing.md,
     backgroundColor: THEME.colors.surfaceCard,
     borderWidth: 1,

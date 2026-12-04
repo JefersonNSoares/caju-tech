@@ -151,6 +151,7 @@ const styles = StyleSheet.create({
   pressableItem: {
     width: '100%',
     alignSelf: 'stretch',
+    alignItems: 'stretch',
   },
   card: {
     width: '100%',
@@ -199,6 +200,7 @@ const styles = StyleSheet.create({
   },
   simulatorBannerPressable: {
     width: '100%',
+    alignItems: 'stretch',
     marginBottom: THEME.dimensions.spacing.md,
   },
   simulatorBannerCard: {

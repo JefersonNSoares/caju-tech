@@ -262,10 +262,12 @@ const styles = StyleSheet.create({
   },
   inputRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    gap: 12,
+    gap: 10,
   },
   inputBox: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
@@ -274,7 +276,7 @@ const styles = StyleSheet.create({
     borderRadius: THEME.dimensions.radius.md,
     paddingHorizontal: 12,
     minHeight: 48,
-    minWidth: 170,
+    minWidth: 140,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
@@ -332,6 +334,12 @@ const styles = StyleSheet.create({
     height: 48,
     justifyContent: 'center',
     position: 'relative',
+    ...Platform.select({
+      web: {
+        touchAction: 'none',
+        cursor: 'pointer',
+      } as any,
+    }),
   },
   trackBackground: {
     height: 8,

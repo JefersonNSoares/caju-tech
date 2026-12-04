@@ -247,8 +247,10 @@ const styles = StyleSheet.create({
   },
   headerRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: 8,
     marginBottom: THEME.dimensions.spacing.sm,
   },
   backButton: {
@@ -345,6 +347,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   sectionTitle: {
+    flex: 1,
     fontSize: 16,
     fontWeight: '700',
     color: THEME.colors.primaryDark,
@@ -353,26 +356,29 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   rendimentoRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: 4,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    gap: 2,
+    paddingVertical: 6,
     borderBottomWidth: 1,
     borderBottomColor: '#F3F4F6',
   },
   rendimentoLabel: {
-    fontSize: 13,
+    fontSize: 12,
+    fontWeight: '600',
     color: THEME.colors.textSecondary,
   },
   rendimentoValue: {
     fontSize: 13,
     fontWeight: '600',
     color: THEME.colors.textPrimary,
+    lineHeight: 18,
   },
   rendimentoValueHighlight: {
     fontSize: 13,
     fontWeight: '700',
     color: THEME.colors.primary,
+    lineHeight: 18,
   },
   subprodutosBox: {
     backgroundColor: '#E8F5E9',
@@ -416,12 +422,14 @@ const styles = StyleSheet.create({
   equipTag: {
     flexDirection: 'row',
     alignItems: 'center',
+    maxWidth: '100%',
     backgroundColor: '#E8F5E9',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
   },
   equipTagText: {
+    flexShrink: 1,
     fontSize: 12,
     color: THEME.colors.primaryDark,
     fontWeight: '500',
@@ -429,12 +437,14 @@ const styles = StyleSheet.create({
   insumoTag: {
     flexDirection: 'row',
     alignItems: 'center',
+    maxWidth: '100%',
     backgroundColor: THEME.colors.earthLight,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
   },
   insumoTagText: {
+    flexShrink: 1,
     fontSize: 12,
     color: THEME.colors.earthBrown,
     fontWeight: '500',

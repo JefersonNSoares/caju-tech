@@ -321,6 +321,7 @@ const styles = StyleSheet.create({
   categoryCard: {
     width: '100%',
     minHeight: 52,
+    alignItems: 'stretch',
     backgroundColor: '#FFFFFF',
     borderRadius: THEME.dimensions.radius.md,
     padding: 12,
@@ -349,6 +350,7 @@ const styles = StyleSheet.create({
     backgroundColor: THEME.colors.primary,
   },
   catTitle: {
+    flex: 1,
     fontSize: 15,
     fontWeight: '700',
     color: THEME.colors.textPrimary,
@@ -364,11 +366,13 @@ const styles = StyleSheet.create({
   },
   countSelectorRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 20,
   },
   countButton: {
     flex: 1,
+    minWidth: 135,
     minHeight: 48,
     borderRadius: THEME.dimensions.radius.md,
     backgroundColor: '#FFFFFF',
@@ -376,7 +380,8 @@ const styles = StyleSheet.create({
     borderColor: '#E0E0E0',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
   },
   countButtonSelected: {
     borderColor: THEME.colors.primary,
@@ -386,6 +391,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: THEME.colors.textSecondary,
+    textAlign: 'center',
   },
   countButtonTextSelected: {
     color: THEME.colors.primaryDark,

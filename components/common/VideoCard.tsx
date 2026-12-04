@@ -92,8 +92,10 @@ const styles = StyleSheet.create({
   pressable: {
     width: '100%',
     minHeight: 48,
+    alignItems: 'stretch',
   },
   card: {
+    width: '100%',
     padding: 0,
     overflow: 'hidden',
     backgroundColor: THEME.colors.surfaceCard,

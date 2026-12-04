@@ -125,6 +125,7 @@ const styles = StyleSheet.create({
   pressableItem: {
     width: '100%',
     alignSelf: 'stretch',
+    alignItems: 'stretch',
   },
   card: {
     width: '100%',
