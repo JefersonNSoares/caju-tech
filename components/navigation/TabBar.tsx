@@ -22,6 +22,16 @@ const TAB_LABELS: Record<string, string> = {
   recursos: 'Recursos',
 };
 
+// Expo Router v4 converte `href: null` em `tabBarItemStyle: { display: 'none' }`
+// e envia todas as sub-rotas em `state.routes`; mantemos apenas as 5 abas principais.
+const VISIBLE_TAB_ROUTES = new Set([
+  'index',
+  'cultivo/index',
+  'derivados/index',
+  'sustentabilidade/index',
+  'recursos/index',
+]);
+
 // Proporção sutil para acomodar "Sustentabilidade" sem truncar em telas móveis estreitas
 const TAB_FLEX_WEIGHTS: Record<string, number> = {
   index: 0.85,
@@ -35,6 +45,8 @@ export const TabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, naviga
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const isCompactWidth = width < 400;
+  const activeRouteName = state.routes[state.index]?.name || '';
+  const activeBase = activeRouteName.split('/')[0];
 
   return (
     <View
@@ -45,9 +57,18 @@ export const TabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, naviga
     >
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
-        if ((options as any).href === null) return null;
-        const isFocused = state.index === index;
+        const isHiddenByExpo =
+          (options as any).href === null ||
+          (options.tabBarItemStyle as any)?.display === 'none';
+
+        if (isHiddenByExpo || !VISIBLE_TAB_ROUTES.has(route.name)) {
+          return null;
+        }
+
         const baseName = route.name.split('/')[0];
+        const isExactFocused = state.index === index;
+        const isSectionFocused =
+          isExactFocused || (baseName !== 'index' && activeBase === baseName);
         const label = TAB_LABELS[baseName] || options.title || route.name;
         const iconName = TAB_ICONS[baseName] || 'circle';
         const flexWeight = TAB_FLEX_WEIGHTS[baseName] ?? 1;
@@ -59,7 +80,7 @@ export const TabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, naviga
             canPreventDefault: true,
           });
 
-          if (!isFocused && !event.defaultPrevented) {
+          if (!isExactFocused && !event.defaultPrevented) {
             navigation.navigate(route.name);
           }
         };
@@ -71,13 +92,13 @@ export const TabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, naviga
           });
         };
 
-        const color = isFocused ? THEME.colors.primary : THEME.colors.textMuted;
+        const color = isSectionFocused ? THEME.colors.primary : THEME.colors.textMuted;
 
         return (
           <AccessiblePressable
             key={route.key}
             accessibilityRole="tab"
-            accessibilityState={isFocused ? { selected: true } : {}}
+            accessibilityState={isSectionFocused ? { selected: true } : {}}
             accessibilityLabel={label}
             testID={options.tabBarButtonTestID || `tab-${route.name}`}
             onPress={onPress}
@@ -90,7 +111,7 @@ export const TabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, naviga
                 styles.tabLabel,
                 isCompactWidth && styles.tabLabelCompact,
                 { color },
-                isFocused && styles.tabLabelFocused,
+                isSectionFocused && styles.tabLabelFocused,
               ]}
               numberOfLines={1}
               adjustsFontSizeToFit

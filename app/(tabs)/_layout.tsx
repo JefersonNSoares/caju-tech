@@ -147,5 +147,7 @@ const styles = StyleSheet.create({
   },
   tabContent: {
     flex: 1,
+    maxWidth: '100%',
+    overflow: 'hidden',
   },
 });
